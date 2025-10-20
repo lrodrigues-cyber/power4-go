@@ -47,3 +47,7 @@ Chaque joueur joue à tour de rôle en cliquant sur les flèches ↓ au-dessus d
 Le premier à aligner 4 jetons horizontalement, verticalement ou en diagonale gagne la partie.
 Un écran de victoire animé s’affiche selon le gagnant.
 Clique sur “Rejouer” pour relancer une partie.
+
+## MAQUETTE
+
+![Maquette](/static/Capture%20d’écran%202025-10-20%20113607.png)
