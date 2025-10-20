@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=swap');
+
+:root {
+  --red: #e94d4d;
+  --yellow: #f8d84b;
+  --green: #44e263;
+  --orange: #f09d2d;
+  --blue-light: #2f58d4;
+  --blue-dark: #1f3f96;
+  --bg-top: #0d1733;
+  --bg-bottom: #1f3b8e;
+  --white: #fff;
+  --cell-size: 64px;
+  --gap: 10px;
+}
+
+/* === RESET GLOBAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === FOND GLOBAL HARMONISÉ === */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  color: var(--white);
+
+  /* ✅ Dégradé plein écran, homogène */
+  background: radial-gradient(
+    circle at 50% 50%,
+    #1f3b8e 0%,
+    #0d1733 100%
+  );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ✅ Le menu n’a plus son propre fond, il est transparent */
+.menu-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent; /* aucune couleur */
+}
+
+.menu-box {
+  background: linear-gradient(180deg, #2949b4 0%, #223b8d 100%);
+  border-radius: 30px;
+  padding: 40px 50px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  width: 100%;
+  max-width: 480px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.menu-box:hover {
+  transform: translateY(-3px);
+}
+
+.logo-img {
+  width: 260px;
+  margin-bottom: 20px;
+}
+
+.menu-title {
+  margin: 18px 0 10px;
+  font-size: 1.1em;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* === Champs des joueurs === */
+.player-inputs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.player-inputs input {
+  background: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #000;
+  font-weight: 600;
+  width: 180px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  outline: none;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.player-inputs input:focus {
+  box-shadow: 0 0 8px var(--yellow);
+}
+
+/* === Choix de difficulté — version avec halo coloré === */
+.difficulty {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 16px 0 28px;
+  flex-wrap: wrap;
+}
+
+.difficulty label {
+  position: relative;
+}
+
+.difficulty label input {
+  display: none;
+}
+
+.difficulty span {
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #000;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  border: 2px solid transparent;
+}
+
+/* Couleurs de base */
+.difficulty span.easy {
+  background: var(--green);
+}
+.difficulty span.medium {
+  background: var(--orange);
+}
+.difficulty span.hard {
+  background: var(--red);
+}
+
+/* Effet au survol */
+.difficulty span:hover {
+  transform: scale(1.05);
+}
+
+/* ✅ Effet quand une difficulté est sélectionnée */
+.difficulty input:checked + span.easy {
+  transform: scale(1.15);
+  border-color: var(--white);
+  box-shadow:
+    0 0 12px rgba(68, 226, 99, 0.9),
+    0 0 20px rgba(68, 226, 99, 0.7);
+}
+
+.difficulty input:checked + span.medium {
+  transform: scale(1.15);
+  border-color: var(--white);
+  box-shadow:
+    0 0 12px rgba(240, 157, 45, 0.9),
+    0 0 20px rgba(240, 157, 45, 0.7);
+}
+
+.difficulty input:checked + span.hard {
+  transform: scale(1.15);
+  border-color: var(--white);
+  box-shadow:
+    0 0 12px rgba(233, 77, 77, 0.9),
+    0 0 20px rgba(233, 77, 77, 0.7);
+}
+
+/* Transition fluide */
+.difficulty span,
+.difficulty input:checked + span {
+  transition: all 0.25s ease-in-out;
+}
+
+/* === Bouton de démarrage === */
+.start-btn {
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  padding: 16px 44px;
+  font-size: 1.1em;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: all 0.2s;
+}
+
+.start-btn:hover {
+  background: #cc3f3f;
+  transform: translateY(-2px);
+}
+
+/* ===================================================
+   🎮 PAGE DU JEU
+=================================================== */
+.game-wrapper {
+  background: linear-gradient(180deg, #2949b4 0%, #223b8d 100%);
+  border-radius: 28px;
+  padding: 34px 48px 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* === HEADER === */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.top-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 10px;
+}
+
+.menu-btn {
+  background: var(--red);
+  border: none;
+  color: white;
+  padding: 10px 36px;
+  border-radius: 25px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease-in-out;
+}
+
+.menu-btn:hover {
+  background: #cc3f3f;
+  transform: translateY(-2px);
+}
+
+/* === PLATEAU === */
+.board-container {
+  margin: 20px auto;
+  background: radial-gradient(circle at 50% 45%, var(--blue-light) 0%, var(--blue-dark) 100%);
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: inset 0 6px 12px rgba(255,255,255,0.08),
+              inset 0 -8px 14px rgba(0,0,0,0.4),
+              0 10px 20px rgba(0,0,0,0.5);
+}
+
+.columns,
+.board {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: repeat(var(--cols), var(--cell-size));
+  gap: var(--gap);
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.cell.red { background: linear-gradient(180deg, #f35555 0%, #c72626 90%); }
+.cell.yellow { background: linear-gradient(180deg, #ffe55b 0%, #d4b715 90%); }
+
+.drop-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 42px; /* ↑ taille plus grande */
+  font-weight: 900; /* ↑ flèche plus épaisse */
+  color: var(--white);
+  transition: transform 0.15s ease, color 0.2s ease;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.6); /* ajoute un peu de relief */
+}
+
+.drop-btn:hover .arrow {
+  color: var(--yellow);
+  transform: scale(1.2); /* petit effet au survol */
+}
+
+/* Si tu veux un vrai effet "épaisseur lumineuse" */
+.arrow {
+  display: inline-block;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 6px #fff,
+    0 0 12px var(--yellow);
+}
+/* === STATUTS EN BAS — VERSION HARMONISÉE === */
+.status-bar {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 14px 28px;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.1),
+              0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.player {
+  font-weight: bold;
+  padding: 10px 24px;
+  border-radius: 14px;
+  min-width: 110px;
+  text-align: center;
+  font-size: 0.95em;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.player.red {
+  background: linear-gradient(180deg, #f35555 0%, #c72626 90%);
+  color: #fff;
+}
+
+.player.yellow {
+  background: linear-gradient(180deg, #ffe55b 0%, #d4b715 90%);
+  color: #000;
+}
+
+.turn {
+  background: var(--white);
+  color: #000;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.player:hover,
+.turn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.player.red { background: var(--red); color: white; }
+.player.yellow { background: var(--yellow); color: black; }
+.turn.red { background: var(--red); color: white; }
+.turn.yellow { background: var(--yellow); color: black; }
+
+/* === DIFFICULTÉS === */
+[data-difficulty="easy"] { --cols: 7; }
+[data-difficulty="normal"] { --cols: 9; }
+[data-difficulty="hard"] { --cols: 8; }
+
+
+/* === OVERLAY DE VICTOIRE PAR-DESSUS LE JEU === */
+.winner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 23, 51, 0.85); /* voile semi-transparent */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100; /* par-dessus tout */
+  animation: fadeInOverlay 0.6s ease-in-out;
+}
+
+/* === Bannière centrale === */
+.winner-banner {
+  padding: 60px 80px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6),
+              inset 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: popIn 0.8s ease-in-out;
+}
+
+.winner-banner img {
+  width: 240px;
+  margin-bottom: 25px;
+}
+
+.winner-banner h1 {
+  font-size: 3.2em;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* 🔴 Rouge gagnant */
+.winner-overlay.red .winner-banner {
+  background: radial-gradient(circle at center, #ff3d3d 0%, #8b0000 100%);
+}
+.winner-overlay.red h1 {
+  color: #ffefc2;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 15px #ffb3b3,
+    0 0 30px #ff0000,
+    0 0 60px #ff0000;
+}
+
+/* 🟡 Jaune gagnant */
+.winner-overlay.yellow .winner-banner {
+  background: radial-gradient(circle at center, #fff063 0%, #a57e00 100%);
+}
+.winner-overlay.yellow h1 {
+  color: #fffbe0;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 15px #ffef8a,
+    0 0 30px #ffd000,
+    0 0 60px #ffd000;
+}
+
+/* ✨ Animations */
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.top-buttons {
+  position: relative;
+  z-index: 200; /* plus haut que le voile */
+}
+
+

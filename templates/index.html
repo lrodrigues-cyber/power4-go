@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Puissance 4</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="game-wrapper" data-difficulty="{{.Difficulty}}">
+    <div class="header">
+      <img src="/static/logo.png" alt="Puissance 4" class="logo-img">
+      <div class="top-buttons">
+        <a href="/" class="menu-btn">Menu</a>
+        <a href="/reset" class="menu-btn">Rejouer</a>
+      </div>
+    </div>
+
+    <div class="board-container">
+      <div class="columns" style="--cols: {{len (index .Board 0)}};">
+        {{range $colIdx, $_ := index .Board 0}}
+        <form action="/drop" method="get" class="drop-form">
+          <input type="hidden" name="col" value="{{$colIdx}}">
+          <button type="submit" class="drop-btn"><span class="arrow">↓</span></button>
+        </form>
+        {{end}}
+      </div>
+
+      <div class="board" style="--cols: {{len (index .Board 0)}};">
+        {{range .Board}}
+        {{range .}}
+        <div class="cell {{if eq . 1}}red{{else if eq . 2}}yellow{{end}}"></div>
+        {{end}}
+        {{end}}
+      </div>
+
+      <div class="status-bar">
+        <div class="player red">{{.Player1}}</div>
+        <div class="turn {{if eq .CurrentTurn 1}}red{{else if eq .CurrentTurn 2}}yellow{{end}}">
+          {{if eq .CurrentTurn 1}}Au tour de {{.Player1}}{{else}}Au tour de {{.Player2}}{{end}}
+        </div>
+        <div class="player yellow">{{.Player2}}</div>
+      </div>
+    </div>
+
+    {{if ne .Winner 0}}
+      <div class="winner-overlay {{if eq .Winner 1}}red{{else if eq .Winner 2}}yellow{{end}}">
+        <div class="winner-banner">
+          <img src="/static/logo.png" alt="Puissance 4" class="logo-img">
+          <h1>{{if eq .Winner 1}}ROUGE GAGNANT{{else}}JAUNE GAGNANT{{end}}</h1>
+        </div>
+      </div>
+    {{end}}
+  </div>
+</body>
+</html>

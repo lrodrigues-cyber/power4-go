@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Puissance 4 - Menu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="menu-wrapper">
+    <div class="menu-box">
+      <img src="/static/logo.png" alt="Puissance 4" class="logo-img">
+
+      <form action="/start" method="get">
+        <h2 class="menu-title">Noms des joueurs</h2>
+        <div class="player-inputs">
+          <input type="text" name="player1" placeholder="Joueur 1" required>
+          <input type="text" name="player2" placeholder="Joueur 2" required>
+        </div>
+
+        <h2 class="menu-title">Difficulté</h2>
+        <div class="difficulty">
+          <label><input type="radio" name="difficulty" value="easy" checked><span class="easy">Facile</span></label>
+          <label><input type="radio" name="difficulty" value="normal"><span class="medium">Normale</span></label>
+          <label><input type="radio" name="difficulty" value="hard"><span class="hard">Difficile</span></label>
+        </div>
+
+        <button type="submit" class="start-btn">Commencer la partie</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
